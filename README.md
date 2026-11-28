@@ -1,99 +1,100 @@
-# 图片型 PDF 水印工具
+# 图片型 PDF 水印工具 / Image-PDF Watermark Tool
 
-批量把文档/表格/PDF/图片转成「图片版 PDF」并烧录不可修改的水印。
+批量把文档 / 表格 / PDF / 图片转成「图片版 PDF」并烧录平铺水印。纯离线 HTML，双击即用，文件不上传。
 
-## 在其他电脑上使用（推荐）
+Batch-convert documents, spreadsheets, PDFs and images into image-based PDFs with a tiled burnt-in watermark. Single offline HTML file — double-click to use, no uploads.
 
-**只需拷贝两个东西到目标电脑：**
+---
 
-1. `dist\图片型PDF水印工具.exe`（单文件，约 43 MB）
-2. 本 `README.md`（可选）
+## 快速开始 / Quick Start
 
-双击 exe 即可运行。**目标电脑不需要安装 Python、不需要装 Office/WPS、不需要装任何依赖。**
-（exe 已内置 Python 解释器、tkinter、PyMuPDF、Pillow、openpyxl、python-docx、reportlab、lxml 等全部组件。）
+把 `图片型PDF水印工具_离线版.html` 拷到任意设备（Windows / macOS / Linux / Android），用浏览器打开即可。无需安装 Python、Office、WPS 或任何依赖；断网可用。
 
-> 如果目标电脑装了 WPS 或 Office，docx/xlsx 会优先用它们转换（排版保真度最高）；
-> 没装也没关系，会自动用内置的纯 Python 转换器，中文、表格、分页都正常。
+Copy `图片型PDF水印工具_离线版.html` to any device (Windows / macOS / Linux / Android) and open it in a browser. No Python, Office, WPS or dependencies needed. Works offline.
 
-## 功能
+**操作流程 / Workflow**
 
-- 支持 doc/docx/xls/xlsx/csv/pdf/jpg/jpeg/png，可多选文件 + 文件夹（递归）
-- 逐页 200 DPI 栅格化 → 文字层消失，无法选中/复制/编辑
-- 水印 45° 斜向平铺烧进像素，文字/字号/间距/透明度/角度/颜色全部可调
-- PDF 权限密码：打开无需密码，允许打印，禁止修改/复制/注释
-- 单页预览确认后再批量；输出保留目录结构；坏文件跳过并记录到 `failed.csv`
-- 支持「仅重跑失败清单」
+1. 选文件 / 选文件夹（可拖拽，含子目录）— Select files / folder (drag & drop supported, subdirectories included)
+2. 填水印参数，预览自动刷新 — Set watermark options; preview updates automatically
+3. 选 DPI，点「开始生成」— Pick DPI, click **Start**
+4. 下载 PDF / 打包 ZIP / 存图片 — Download PDF / ZIP / save images
 
-## 操作流程
+---
 
-双击 exe → ① 添加文件或文件夹（也可**直接把文件拖进窗口**）→ ② 填水印参数 → ③ 选输出目录 → 水印效果**自动预览**，确认后 → ④ 点「开始生成」。
+## 功能 / Features
 
-人性化改进：
+- 支持 `doc / docx / xls / xlsx / csv / pdf / jpg / jpeg / png`，多选 + 文件夹递归导入
+  Supports `doc / docx / xls / xlsx / csv / pdf / jpg / jpeg / png`; multi-select and recursive folder import
+- 逐页栅格化（默认 200 DPI），文字层消失，无法选中 / 复制 / 编辑
+  Rasterizes every page (200 DPI default); no text layer, so text cannot be selected, copied or edited
+- 水印 45° 斜向平铺烧进像素；文字、字号、间距、透明度、角度、颜色全可调
+  Watermark tiled at 45° and burnt into pixels; text, size, spacing, opacity, angle and color are all adjustable
+- 文件夹导入保留子目录结构；隐藏文件、Office 临时文件、系统垃圾文件自动过滤
+  Folder import preserves subdirectory structure; hidden / temp / system files are auto-skipped
+- 打包下载 ZIP，中文文件名不乱码；同名结果自动加 `(2)`，不互相覆盖
+  ZIP packaging with correct Chinese filenames; duplicates auto-suffixed `(2)`, never overwritten
+- 全程本地运行，文件不上传任何服务器
+  Runs entirely locally; files are never uploaded
 
-- 顶部步骤条实时显示进度，每步完成自动点亮下一步
-- 改任何水印参数，预览会自动刷新（无需手点）；也可以点「立即预览」手动触发
-- 水印颜色可点色块或用取色器选；示例字样按真实透明度预混显示，所见即所得
-- 数值填错会在旁边显示中文提示并禁用执行，不会报错崩溃
-- 执行时显示「转换→加水印→写权限」阶段进度和当前文件名
-- 完成后直接在结果区点「打开输出文件夹」；若有失败项可一键「查看失败清单 / 重试失败项」
+---
 
-快捷键：`Ctrl+O` 添加文件、`Ctrl+D` 添加文件夹、`Delete` 移除选中、`Ctrl+Enter` 开始生成、参数框内 `Enter` 立即预览。
+## 保存结果 / Saving Results
 
-## 参数默认值
+| 方式 / Method | 说明 / Description |
+|---|---|
+| 下载 PDF / Download PDF | 每行单独下载，或点「逐个下载全部」— per-file download, or **Download All** |
+| 打包下载 ZIP / Download ZIP | 全部结果打成一个 ZIP，保留子目录 — all results in one ZIP, structure preserved |
+| 保存到手机 / Save to phone | 浏览器支持时显示，走系统分享面板 — shown when supported, uses system share sheet |
+| 存图片 / Save images | 点结果行「存图片」→ 长按图片存相册 — click **Save Images**, long-press to save to album |
 
-字号=页宽 4%，间距=页宽 32%，透明度 0.18，角度 45°，颜色 #808080，DPI 200。
+### 下载失败的兜底 / When download fails
 
-## 说明
+国产手机浏览器（UC / QQ / 华为等）在飞行模式下会劫持所有 `<a download>`，自己检查网络后报「当前网络不可用，下载失败」。这是浏览器下载管理器的行为，页面无法绕过任何 URL 方案。
 
-- 输出文件名为 `原文件名.pdf`（如 `sample.docx.pdf`）；同名加时间戳，不覆盖原文件
-- 水印没有绝对不可去除的保证，但整页栅格化 + 权限密码可挡住常规编辑与复制
-- 失败清单在输出目录的 `failed.csv`，修复后点「仅重跑失败清单」即可
-- `.doc`/`.xls` 老式二进制格式需目标电脑有 Office/WPS 才能转换；没有时请另存为 `.docx`/`.xlsx`
+Chinese mobile browsers (UC / QQ / Huawei, etc.) in airplane mode hijack all `<a download>` actions, then check network and show "network unavailable, download failed". This is the browser's download manager — no URL scheme can bypass it.
 
-## 脱机网页版（任意系统，无需安装）
+**解决 / Solution**：点结果行「存图片」→ **长按图片**选「保存到图片 / 相册」。该通道不经下载管理器，飞行模式可用。
 
-**单文件版：** 把 `图片型PDF水印工具_离线版.html` 拷到 U 盘，在 Windows / macOS / Linux / Android 上双击用浏览器打开即可。断网可用、文件不上传、不需要 Python / Office / WPS。
+Click **Save Images** → **long-press** the image → "Save to Photos / Album". This path bypasses the download manager and works in airplane mode.
 
-网页版功能：
+> 另：单文件版已验证零外部请求（外部脚本 0 / 外部样式 0 / Service Worker 0），转换全程不联网，无需开启飞行模式也能保证文件不上传。
+> The single-file build has zero external requests (0 external scripts / styles / service workers). Conversion never touches the network, so file privacy is guaranteed without airplane mode.
 
-- **文件夹整体导入**：点「选择文件夹」，或把整个文件夹拖进虚线框，含所有子目录一起导入；隐藏文件、Office 临时文件、系统垃圾文件自动过滤
-- **批量下载**：生成完成后点「逐个下载全部」，也可在每一行单独点「下载 PDF」
-- **打包下载 ZIP**：把全部成功结果打成一个 ZIP，**保留导入时的子目录层级**，中文文件名不乱码
-- **保存到手机**：支持系统分享的手机浏览器会多出「保存到手机」按钮，一次把全部 PDF 交给系统分享面板，选「存储到文件 / 保存到文件」即可
-- 输出文件名保留原扩展名再追加 `.pdf`（如 `报表/月度 A.docx.pdf`），同名结果自动加 `(2)`，不会互相覆盖
+---
 
-### 断网 / `file://` 下的下载（v1.4）
+## 版本 / Versions
 
-演进过程（各版并存，不删除）：
+| 文件 / File | 说明 / Note |
+|---|---|
+| `图片型PDF水印工具_离线版.html` | 当前版本（v1.4）— current |
+| `图片型PDF水印工具_离线版_v1.4.html` | 存图片兜底 — image-save fallback |
+| `图片型PDF水印工具_离线版_v1.3.html` | blob 下载 — blob download |
+| `图片型PDF水印工具_离线版_v1.2.html` | data URL 下载 — data URL download |
+| `图片型PDF水印工具_离线版_v1.1.html` | 文件夹导入 + ZIP — folder import + ZIP |
 
-| 版本 | 下载方案 | 真机结果 |
-|---|---|---|
-| 旧版 | `blob:` + JS 隐藏 `<a>.click()`（await 后触发） | 脱离手势被拦，「点下载没反应」 |
-| v1.2 | `data:` URL + 可见 `<a download>` | Chrome 85+ 视为非同源 → 「当前网络不可用，下载失败」 |
-| v1.3 | `blob:` URL + 可见 `<a download>` | 标准浏览器 OK；**国产浏览器飞行模式仍被 DownloadManager 拦截** |
-| **v1.4** | 保留 v1.3 + **新增「存图片」兜底** | 长按图片存相册，走图片通道不经过下载管理器，飞行模式可用 |
+各版本并存保留，不互相覆盖。All versions are kept side by side, never overwritten.
 
-**结论**：国产手机浏览器（UC/QQ/华为等）在飞行模式下会劫持所有 `<a download>`，自己检查网络后报「网络不可用」。这是浏览器下载管理器的行为，页面无法绕过任何 URL 方案。
+---
 
-v1.4 的三条保存路径：
-
-1. **下载 PDF / 打包 ZIP**：`blob:` URL，桌面 Chrome / Safari / 大部分浏览器正常。
-2. **存图片（飞行模式兜底）**：点结果行「存图片」→ 打开每页 PNG → **长按图片**选「保存到图片 / 相册」。走图片保存通道，不受下载管理器拦截。
-3. **保存到手机**：`navigator.share({files})` 系统分享（浏览器支持时才显示该按钮）。
-
-> 目录里的 `_v1.1.html` ~ `_v1.4.html` 按版本并存规则保留，不会互相覆盖。
-
-网页版与桌面版的差异：
+## 已知限制 / Known Limitations
 
 - 网页版不提供 PDF 权限密码（浏览器端 pdf-lib 不支持加密），水印仍是烧进像素的
+  No PDF permission password in the web build (browser-side pdf-lib lacks encryption); the watermark is still burnt into pixels
 - 不支持老式 `.doc` 二进制格式；`.xls` 由 SheetJS 读取
+  Legacy binary `.doc` is unsupported; `.xls` is read via SheetJS
 - 个别手机 WebView 渲染大 PDF 可能超时，可先把 PDF 转成图片再导入
+  Some mobile WebViews may time out on large PDFs; convert the PDF to images first if needed
 
-文件夹版源码在 `pwa/`；重新生成单文件版：`python build_offline.py`；重跑 `file://` 验证（静态检查 + 两套离线自检 + 主页面探针 + 端到端真实导入/生成/下载回读）：`python verify_offline_run.py`。
+---
 
-## 开发者：重新打包 / 自检
+## 开发者 / Developer
 
-- 源码运行：`python main.py`（需 `pip install -r requirements.txt`，且 Python 带 tkinter）
-- 重新打包：`python -m PyInstaller --clean --noconfirm build.spec`
-- exe 自检：`图片型PDF水印工具.exe --selftest`（在 exe 同目录生成 `selftest.txt`）
-- exe 集成自检：`图片型PDF水印工具.exe --batch-selftest`（生成 `batch_selftest.txt`）
+源码在 `pwa/`；所有库、样式、图标均已内联到单文件 HTML，零外部依赖。
+
+Source in `pwa/`; all libraries, styles and icons are inlined into the single HTML file — zero external dependencies.
+
+- 重新生成单文件版 / Rebuild single file: `python build_offline.py`
+- 跑 `file://` 验证（静态检查 + 两套离线自检 + 主页面探针 + 端到端导入/生成/下载回读）
+  Run `file://` verification (static checks + two offline self-tests + main-page probe + end-to-end import/generate/download round-trip): `python verify_offline_run.py`
+
+> 目标产物 / Target output: `图片型PDF水印工具_离线版.html`，3,748,490 字节，SHA-256 `29a077aa33058b2ca273b59c2f64b840782b71df25f9359d7afad41dad8965b1`
