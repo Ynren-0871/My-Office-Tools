@@ -67,7 +67,7 @@ Click **Save Images** → **long-press** the image → "Save to Photos / Album".
 | 文件 / File | 说明 / Note |
 |---|---|
 | `图片型PDF水印工具_离线版.html` | 当前版本（v1.4）— current |
-| `图片型PDF水印工具_离线版_v1.4.html` | 存图片兜底 — image-save fallback |
+| `图片型PDF水印工具_离线版_v1.4.html` | 中英双语界面 + 存图片兜底 — bilingual UI + image-save fallback |
 | `图片型PDF水印工具_离线版_v1.3.html` | blob 下载 — blob download |
 | `图片型PDF水印工具_离线版_v1.2.html` | data URL 下载 — data URL download |
 | `图片型PDF水印工具_离线版_v1.1.html` | 文件夹导入 + ZIP — folder import + ZIP |
@@ -97,4 +97,4 @@ Source in `pwa/`; all libraries, styles and icons are inlined into the single HT
 - 跑 `file://` 验证（静态检查 + 两套离线自检 + 主页面探针 + 端到端导入/生成/下载回读）
   Run `file://` verification (static checks + two offline self-tests + main-page probe + end-to-end import/generate/download round-trip): `python verify_offline_run.py`
 
-> 目标产物 / Target output: `图片型PDF水印工具_离线版.html`，3,748,490 字节，SHA-256 `29a077aa33058b2ca273b59c2f64b840782b71df25f9359d7afad41dad8965b1`
+> 目标产物 / Target output: `图片型PDF水印工具_离线版.html`，3,755,007 字节，SHA-256 `aad460d09210158ccd2dfb4e03ffc251e0d4af69859ab0f1a423ded8108c3bd5`。界面为中英双语 / The UI is bilingual (Chinese / English).
